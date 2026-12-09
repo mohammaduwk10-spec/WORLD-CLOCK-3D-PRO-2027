@@ -37,22 +37,84 @@ jobs:
       - name: Extract Android project
         run: |
           ARCHIVE="WORLD-CLOCK-3D-PRO-V6.3-ENHANCED.zip"
-          test -f "$ARCHIVE" || {
-            echo "Archive not found: $ARCHIVE"
+
+          if [ ! -f "$ARCHIVE" ]; then
+            echo "ERROR: Archive not found: $ARCHIVE"
             exit 1
-          }
+          fi
+
           unzip -o "$ARCHIVE" -d .
+
+      - name: Fix MainActivity Java access modifier
+        run: |
+          PROJECT_DIR="WorldClock3DPro"
+
+          FILE="$(find "$PROJECT_DIR" -name MainActivity.java -print -quit)"
+
+          if [ -z "$FILE" ]; then
+            echo "ERROR: MainActivity.java not found"
+            exit 1
+          fi
+
+          echo "Found: $FILE"
+
+          python3 - "$FILE" <<'PY'
+          import pathlib
+          import re
+          import sys
+
+          path = pathlib.Path(sys.argv[1])
+          content = path.read_text(encoding="utf-8")
+
+          pattern = r'\bprivate\s+void\s+setImmersive\s*\(\s*boolean\s+enabled\s*\)'
+          updated, count = re.subn(
+              pattern,
+              'public void setImmersive(boolean enabled)',
+              content
+          )
+
+          if count:
+              path.write_text(updated, encoding="utf-8")
+              print(f"Fixed {count} setImmersive declaration(s).")
+          elif re.search(
+              r'\bpublic\s+void\s+setImmersive\s*\(\s*boolean\s+enabled\s*\)',
+              content
+          ):
+              print("setImmersive is already public.")
+          else:
+              print("ERROR: Expected setImmersive declaration was not found.")
+              sys.exit(1)
+          PY
+
+          grep -n "setImmersive" "$FILE"
 
       - name: Verify project files
         run: |
           PROJECT_DIR="WorldClock3DPro"
+
           test -d "$PROJECT_DIR"
-          test -f "$PROJECT_DIR/settings.gradle" || test -f "$PROJECT_DIR/settings.gradle.kts"
-          test -f "$PROJECT_DIR/app/build.gradle" || test -f "$PROJECT_DIR/app/build.gradle.kts"
+          test -f "$PROJECT_DIR/settings.gradle" || \
+          test -f "$PROJECT_DIR/settings.gradle.kts"
+
+          test -f "$PROJECT_DIR/app/build.gradle" || \
+          test -f "$PROJECT_DIR/app/build.gradle.kts"
+
           echo "Android project structure verified."
 
       - name: Build APK
-        run: gradle -p WorldClock3DPro --no-daemon assembleDebug
+        run: |
+          gradle -p WorldClock3DPro --no-daemon assembleDebug
+
+      - name: Verify APK
+        run: |
+          APK="WorldClock3DPro/app/build/outputs/apk/debug/app-debug.apk"
+
+          if [ ! -f "$APK" ]; then
+            echo "ERROR: APK was not generated."
+            exit 1
+          fi
+
+          ls -lh "$APK"
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
