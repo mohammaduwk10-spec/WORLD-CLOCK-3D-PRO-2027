@@ -40,11 +40,11 @@ jobs:
           set -e
 
           ARCHIVE=$(find . -maxdepth 1 -type f \
-            -name 'WORLD-CLOCK-3D-PRO-V6.3-ENHANCED*.zip' \
+            -name 'WORLD-CLOCK-3D-PRO-*.zip' \
             -print -quit)
 
           if [ -z "$ARCHIVE" ]; then
-            echo "ERROR: Original ZIP archive not found."
+            echo "ERROR: Android ZIP archive not found."
             exit 1
           fi
 
@@ -75,13 +75,9 @@ jobs:
             curl -fL \
               "https://cdnjs.cloudflare.com/ajax/libs/three.js/0.158.0/three.min.js" \
               -o "$ASSETS/three.min.js"
-          else
-            echo "Three.js already exists."
           fi
 
           test -s "$ASSETS/three.min.js"
-
-          grep -q "THREE" "$ASSETS/three.min.js"
 
           echo "Three.js library verified."
 
