@@ -52,18 +52,38 @@ jobs:
           fi
 
           echo "Using archive: $ARCHIVE"
-
           unzip -o "$ARCHIVE" -d .
 
           PROJECT_DIR="WorldClock3DPro"
 
-          if [ ! -d "$PROJECT_DIR" ]; then
-            echo "ERROR: WorldClock3DPro folder not found after extraction."
-            find . -maxdepth 3 -type f | head -200
+          test -d "$PROJECT_DIR"
+
+          echo "Android project extracted."
+
+      - name: Install Corrected Clock Design
+        run: |
+          set -e
+
+          PROJECT_DIR="WorldClock3DPro"
+          SOURCE="index.html"
+          TARGET="$PROJECT_DIR/app/src/main/assets/index.html"
+
+          if [ ! -f "$SOURCE" ]; then
+            echo "ERROR: Corrected root index.html not found."
             exit 1
           fi
 
-          echo "Android project extracted successfully."
+          mkdir -p "$(dirname "$TARGET")"
+
+          cp "$SOURCE" "$TARGET"
+
+          echo "Corrected HTML installed in Android assets."
+
+          grep -q "const nums=\['12','1','2','3','4','5','6','7','8','9','10','11'\]" "$TARGET"
+
+          grep -q 'radialGradient id="face"' "$TARGET"
+
+          echo "Clock number order and face color code verified."
 
       - name: Fix MainActivity Java Access
         run: |
@@ -77,8 +97,6 @@ jobs:
             echo "ERROR: MainActivity.java not found."
             exit 1
           fi
-
-          echo "Found: $FILE"
 
           python3 - "$FILE" <<'PY'
           import pathlib
@@ -99,13 +117,11 @@ jobs:
           if count:
               path.write_text(updated, encoding="utf-8")
               print(f"Fixed {count} declaration(s).")
-
           elif re.search(
               r'\bpublic\s+void\s+setImmersive\s*\(\s*boolean\s+enabled\s*\)',
               content
           ):
               print("setImmersive is already public.")
-
           else:
               print("WARNING: setImmersive declaration not found.")
           PY
@@ -132,7 +148,9 @@ jobs:
             exit 1
           fi
 
-          echo "Project structure verified."
+          test -f "$PROJECT_DIR/app/src/main/assets/index.html"
+
+          echo "Android project verified."
 
       - name: Build Debug APK
         run: |
@@ -150,7 +168,6 @@ jobs:
             exit 1
           fi
 
-          echo "APK generated successfully:"
           ls -lh "$APK"
 
       - name: Upload APK
