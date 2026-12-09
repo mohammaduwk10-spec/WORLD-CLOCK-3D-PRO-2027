@@ -1,10 +1,11 @@
+
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
 <meta name="theme-color" content="#07111d">
-<title>WORLD CLOCK 3D PRO</title>
+<title>WORLD CLOCK 3D PRO 2027</title>
 <style>
 :root{--bg:#07111d;--panel:#111e2b;--line:#2a3b4d;--gold:#e9c27c;--muted:#a9b5c3}
 *{box-sizing:border-box}
@@ -16,10 +17,10 @@ body{padding:22px 18px 30px;overflow-x:hidden}
 .live{border:1px solid #4b9c7b;color:#8ce0b4;border-radius:30px;padding:8px 17px;font-size:13px;letter-spacing:1px}
 .digital{text-align:center;font-size:clamp(40px,11vw,66px);font-weight:750;letter-spacing:3px;line-height:1.1;font-variant-numeric:tabular-nums;text-shadow:0 4px 20px #0008;direction:ltr}
 .city{text-align:center;color:#b8c5d3;font-size:17px;margin-top:12px}
-.clock-wrap{width:min(88vw,440px);aspect-ratio:1;margin:35px auto 20px;perspective:1000px;display:grid;place-items:center}
+.clock-wrap{width:min(94vw,480px);aspect-ratio:1;margin:30px auto 18px;perspective:1000px;display:grid;place-items:center}
 .clock{width:100%;height:100%;position:relative;filter:drop-shadow(0 25px 25px #0009);transform:rotateX(3deg)}
 .clock svg{width:100%;height:100%;overflow:visible}
-.date{text-align:center;color:#8291a1;font-size:15px;margin:14px 0 30px}
+.date{text-align:center;color:#a3b0bf;font-size:15px;margin:14px 0 30px}
 .panel{background:linear-gradient(145deg,#152434ed,#0e1926ed);border:1px solid #35485c;border-radius:28px;padding:22px;box-shadow:0 18px 50px #0004}
 .label{color:#b9c5d2;margin:0 0 12px;font-size:15px}
 .search{width:100%;border:1px solid #52647a;border-radius:16px;background:#0a1420;color:#fff;padding:16px;font-size:17px;outline:none}
@@ -34,39 +35,60 @@ button.secondary{background:linear-gradient(145deg,#263b50,#172838);border:1px s
 .fullscreen-mode{padding:0}
 .fullscreen-mode .top,.fullscreen-mode .panel,.fullscreen-mode .date,.fullscreen-mode .footer,.fullscreen-mode .tools{display:none}
 .fullscreen-mode .app{max-width:none;min-height:100vh;display:flex;flex-direction:column;justify-content:center}
-.fullscreen-mode .clock-wrap{width:min(94vw,75vh);margin:15px auto}
+.fullscreen-mode .clock-wrap{width:min(96vw,78vh);margin:12px auto}
 .fullscreen-mode .digital{font-size:clamp(44px,12vw,82px)}
 @media(max-width:380px){body{padding:15px 12px}.panel{padding:17px}.clock-wrap{margin-top:25px}}
 </style>
 </head>
 <body>
 <main class="app">
-  <header class="top"><span class="live">● LIVE</span><div class="brand">WORLD CLOCK 3D PRO</div></header>
-  <div class="digital" id="digital">00:00:00</div>
-  <div class="city" id="city">القاهرة · مصر</div>
-  <div class="clock-wrap"><div class="clock"><svg id="clockSvg" viewBox="0 0 400 400" role="img" aria-label="ساعة عالمية ثلاثية الأبعاد"></svg></div></div>
-  <div class="date" id="date"></div>
-  <section class="panel">
-    <p class="label">اختر الدولة أو المدينة</p>
-    <input class="search" id="search" list="cityList" placeholder="ابحث عن مدينة أو منطقة زمنية..." autocomplete="off">
-    <datalist id="cityList"></datalist>
-    <div class="actions">
-      <button id="device">توقيت جهازي</button>
-      <button id="fullscreen">ملء الشاشة ⛶</button>
-    </div>
-    <div class="tools">
-      <button class="secondary" id="next">✦ التصميم التالي</button>
-      <button class="secondary" id="fav">☆ حفظ المدينة</button>
-      <button class="secondary" id="format">نظام 24 ساعة</button>
-      <button class="secondary" id="seconds">الثواني: تشغيل</button>
-    </div>
-    <div class="meta"><span id="design">التصميم 01</span><span>تغيير تلقائي كل 30 ثانية</span></div>
-  </section>
-  <div class="footer">ساعة عالمية ثلاثية الأبعاد · تحديث مباشر حسب المنطقة الزمنية المختارة</div>
+<header class="top">
+<span class="live">● LIVE</span>
+<div class="brand">WORLD CLOCK 3D PRO 2027</div>
+</header>
+
+<div class="digital" id="digital">00:00:00</div>
+<div class="city" id="city">القاهرة · مصر</div>
+
+<div class="clock-wrap">
+<div class="clock">
+<svg id="clockSvg" viewBox="0 0 400 400" role="img" aria-label="ساعة عالمية ثلاثية الأبعاد"></svg>
+</div>
+</div>
+
+<div class="date" id="date"></div>
+
+<section class="panel">
+<p class="label">اختر الدولة أو المدينة</p>
+<input class="search" id="search" list="cityList" placeholder="ابحث عن مدينة أو منطقة زمنية..." autocomplete="off">
+<datalist id="cityList"></datalist>
+
+<div class="actions">
+<button id="device">توقيت جهازي</button>
+<button id="fullscreen">ملء الشاشة ⛶</button>
+</div>
+
+<div class="tools">
+<button class="secondary" id="next">✦ التصميم التالي</button>
+<button class="secondary" id="fav">☆ حفظ المدينة</button>
+<button class="secondary" id="format">نظام 24 ساعة</button>
+<button class="secondary" id="seconds">الثواني: تشغيل</button>
+</div>
+
+<div class="meta">
+<span id="design">التصميم 01</span>
+<span>تغيير تلقائي كل 30 ثانية</span>
+</div>
+</section>
+
+<div class="footer">ساعة عالمية ثلاثية الأبعاد · تحديث مباشر حسب المنطقة الزمنية المختارة</div>
 </main>
+
 <script>
 'use strict';
+
 const $=id=>document.getElementById(id);
+
 const themes=[
  ['#e8c27b','#986b36','#f4f0df','#183a38','#d45d48'],
  ['#83c7bd','#285d59','#edf8f4','#183b39','#e66b50'],
@@ -81,135 +103,420 @@ const themes=[
  ['#c6a17b','#705239','#fbf2e8','#4a3829','#c45d48'],
  ['#e2a6a0','#854d4d','#fff2ef','#553333','#d7a44f']
 ];
-const shapes=['round','square','octagon','hexagon','diamond','oval','cushion','pentagon','heptagon','rounded-diamond','shield','wide'];
-const shapeNames=['دائري','مربع','ثماني','سداسي','ماسي','بيضاوي','وسادة','خماسي','سباعي','ماسي مستدير','درع','مستطيل'];
-let selectedZone='Africa/Cairo', designIndex=0, use24=true, showSeconds=true, favs=[];
+
+const shapes=[
+'round','square','octagon','hexagon','diamond','oval',
+'cushion','pentagon','heptagon','rounded-diamond','shield','wide'
+];
+
+const shapeNames=[
+'دائري','مربع','ثماني','سداسي','ماسي','بيضاوي',
+'وسادة','خماسي','سباعي','ماسي مستدير','درع','مستطيل'
+];
+
+let selectedZone='Africa/Cairo';
+let designIndex=0;
+let use24=true;
+let showSeconds=true;
+let favs=[];
 let lastStep=-1;
+
 const cityNames={
- 'Africa/Cairo':'القاهرة · مصر','Africa/Algiers':'الجزائر · الجزائر','Africa/Casablanca':'الدار البيضاء · المغرب',
- 'Africa/Tunis':'تونس · تونس','Africa/Tripoli':'طرابلس · ليبيا','Africa/Khartoum':'الخرطوم · السودان',
- 'Africa/Nairobi':'نيروبي · كينيا','Africa/Lagos':'لاغوس · نيجيريا','Africa/Johannesburg':'جوهانسبرغ · جنوب أفريقيا',
- 'Asia/Riyadh':'الرياض · السعودية','Asia/Dubai':'دبي · الإمارات','Asia/Qatar':'الدوحة · قطر',
- 'Asia/Kuwait':'الكويت · الكويت','Asia/Baghdad':'بغداد · العراق','Asia/Amman':'عمّان · الأردن',
- 'Asia/Beirut':'بيروت · لبنان','Asia/Jerusalem':'القدس','Asia/Tehran':'طهران · إيران',
- 'Asia/Karachi':'كراتشي · باكستان','Asia/Kolkata':'مومباي · الهند','Asia/Dhaka':'دكا · بنغلاديش',
- 'Asia/Bangkok':'بانكوك · تايلاند','Asia/Singapore':'سنغافورة','Asia/Hong_Kong':'هونغ كونغ',
- 'Asia/Shanghai':'شنغهاي · الصين','Asia/Tokyo':'طوكيو · اليابان','Asia/Seoul':'سيول · كوريا الجنوبية',
- 'Asia/Jakarta':'جاكرتا · إندونيسيا','Australia/Sydney':'سيدني · أستراليا','Australia/Perth':'بيرث · أستراليا',
- 'Pacific/Auckland':'أوكلاند · نيوزيلندا','Europe/London':'لندن · بريطانيا','Europe/Paris':'باريس · فرنسا',
- 'Europe/Berlin':'برلين · ألمانيا','Europe/Rome':'روما · إيطاليا','Europe/Madrid':'مدريد · إسبانيا',
- 'Europe/Istanbul':'إسطنبول · تركيا','Europe/Moscow':'موسكو · روسيا','Europe/Athens':'أثينا · اليونان',
- 'Europe/Amsterdam':'أمستردام · هولندا','Europe/Stockholm':'ستوكهولم · السويد','Europe/Zurich':'زيورخ · سويسرا',
- 'America/New_York':'نيويورك · الولايات المتحدة','America/Los_Angeles':'لوس أنجلوس · الولايات المتحدة',
- 'America/Chicago':'شيكاغو · الولايات المتحدة','America/Toronto':'تورونتو · كندا','America/Vancouver':'فانكوفر · كندا',
- 'America/Mexico_City':'مكسيكو سيتي · المكسيك','America/Sao_Paulo':'ساو باولو · البرازيل',
- 'America/Argentina/Buenos_Aires':'بوينس آيرس · الأرجنتين','America/Santiago':'سانتياغو · تشيلي'
+'Africa/Cairo':'القاهرة · مصر',
+'Africa/Algiers':'الجزائر · الجزائر',
+'Africa/Casablanca':'الدار البيضاء · المغرب',
+'Africa/Tunis':'تونس · تونس',
+'Africa/Tripoli':'طرابلس · ليبيا',
+'Africa/Khartoum':'الخرطوم · السودان',
+'Africa/Nairobi':'نيروبي · كينيا',
+'Africa/Lagos':'لاغوس · نيجيريا',
+'Africa/Johannesburg':'جوهانسبرغ · جنوب أفريقيا',
+'Asia/Riyadh':'الرياض · السعودية',
+'Asia/Dubai':'دبي · الإمارات',
+'Asia/Qatar':'الدوحة · قطر',
+'Asia/Kuwait':'الكويت · الكويت',
+'Asia/Baghdad':'بغداد · العراق',
+'Asia/Amman':'عمّان · الأردن',
+'Asia/Beirut':'بيروت · لبنان',
+'Asia/Jerusalem':'القدس',
+'Asia/Tehran':'طهران · إيران',
+'Asia/Karachi':'كراتشي · باكستان',
+'Asia/Kolkata':'مومباي · الهند',
+'Asia/Dhaka':'دكا · بنغلاديش',
+'Asia/Bangkok':'بانكوك · تايلاند',
+'Asia/Singapore':'سنغافورة',
+'Asia/Hong_Kong':'هونغ كونغ',
+'Asia/Shanghai':'شنغهاي · الصين',
+'Asia/Tokyo':'طوكيو · اليابان',
+'Asia/Seoul':'سيول · كوريا الجنوبية',
+'Asia/Jakarta':'جاكرتا · إندونيسيا',
+'Australia/Sydney':'سيدني · أستراليا',
+'Australia/Perth':'بيرث · أستراليا',
+'Pacific/Auckland':'أوكلاند · نيوزيلندا',
+'Europe/London':'لندن · بريطانيا',
+'Europe/Paris':'باريس · فرنسا',
+'Europe/Berlin':'برلين · ألمانيا',
+'Europe/Rome':'روما · إيطاليا',
+'Europe/Madrid':'مدريد · إسبانيا',
+'Europe/Istanbul':'إسطنبول · تركيا',
+'Europe/Moscow':'موسكو · روسيا',
+'Europe/Athens':'أثينا · اليونان',
+'Europe/Amsterdam':'أمستردام · هولندا',
+'Europe/Stockholm':'ستوكهولم · السويد',
+'Europe/Zurich':'زيورخ · سويسرا',
+'America/New_York':'نيويورك · الولايات المتحدة',
+'America/Los_Angeles':'لوس أنجلوس · الولايات المتحدة',
+'America/Chicago':'شيكاغو · الولايات المتحدة',
+'America/Toronto':'تورونتو · كندا',
+'America/Vancouver':'فانكوفر · كندا',
+'America/Mexico_City':'مكسيكو سيتي · المكسيك',
+'America/Sao_Paulo':'ساو باولو · البرازيل',
+'America/Argentina/Buenos_Aires':'بوينس آيرس · الأرجنتين',
+'America/Santiago':'سانتياغو · تشيلي'
 };
+
 function prettyZone(z){
- if(cityNames[z]) return cityNames[z];
- const p=z.split('/'); let c=p[p.length-1].replaceAll('_',' ');
- return c+' · '+p[0].replaceAll('_',' ');
+ if(cityNames[z])return cityNames[z];
+ const p=z.split('/');
+ return p[p.length-1].replaceAll('_',' ')+' · '+p[0].replaceAll('_',' ');
 }
+
 function getZones(){
  let zs=[];
- try{zs=Intl.supportedValuesOf('timeZone')}catch(e){zs=Object.keys(cityNames)}
+ try{zs=Intl.supportedValuesOf('timeZone')}
+ catch(e){zs=Object.keys(cityNames)}
  if(!zs.includes('Africa/Cairo'))zs.unshift('Africa/Cairo');
  return [...new Set(zs)].sort((a,b)=>prettyZone(a).localeCompare(prettyZone(b),'ar'));
 }
+
 const zones=getZones();
+
 function fillCities(){
- const dl=$('cityList'); dl.innerHTML='';
- zones.forEach(z=>{let o=document.createElement('option');o.value=prettyZone(z)+'  ['+z+']';dl.appendChild(o)});
+ const dl=$('cityList');
+ dl.innerHTML='';
+ zones.forEach(z=>{
+  let o=document.createElement('option');
+  o.value=prettyZone(z)+'  ['+z+']';
+  dl.appendChild(o);
+ });
  $('search').value=prettyZone(selectedZone)+'  ['+selectedZone+']';
 }
+
 function readSelected(){
  const v=$('search').value;
  const match=v.match(/\[([^\]]+)\]$/);
- if(match && zones.includes(match[1])) selectedZone=match[1];
- else {
-   const found=zones.find(z=>prettyZone(z).toLowerCase()===v.toLowerCase());
-   if(found)selectedZone=found;
+ if(match&&zones.includes(match[1]))selectedZone=match[1];
+ else{
+  const found=zones.find(z=>prettyZone(z).toLowerCase()===v.toLowerCase());
+  if(found)selectedZone=found;
  }
 }
+
 function polygonPoints(n,cx=200,cy=200,rx=166,ry=166,rot=-Math.PI/2){
- return Array.from({length:n},(_,i)=>{let a=rot+i*2*Math.PI/n;return `${cx+Math.cos(a)*rx},${cy+Math.sin(a)*ry}`}).join(' ');
+ return Array.from({length:n},(_,i)=>{
+  let a=rot+i*2*Math.PI/n;
+  return `${cx+Math.cos(a)*rx},${cy+Math.sin(a)*ry}`;
+ }).join(' ');
 }
+
 function shapeMarkup(kind,fill,stroke){
- if(kind==='round')return `<circle cx="200" cy="200" r="178" fill="${fill}" stroke="${stroke}" stroke-width="9"/>`;
- if(kind==='square')return `<rect x="22" y="22" width="356" height="356" rx="28" fill="${fill}" stroke="${stroke}" stroke-width="9"/>`;
- if(kind==='oval')return `<ellipse cx="200" cy="200" rx="177" ry="153" fill="${fill}" stroke="${stroke}" stroke-width="9"/>`;
- if(kind==='wide')return `<rect x="12" y="55" width="376" height="290" rx="48" fill="${fill}" stroke="${stroke}" stroke-width="9"/>`;
- if(kind==='cushion')return `<rect x="20" y="20" width="360" height="360" rx="92" fill="${fill}" stroke="${stroke}" stroke-width="10"/>`;
- const n={octagon:8,hexagon:6,diamond:4,pentagon:5,heptagon:7,'rounded-diamond':4,shield:6}[kind]||8;
- let pts=polygonPoints(n,200,200,kind==='diamond'?175:kind==='shield'?170:178,kind==='diamond'?175:kind==='shield'?170:178,kind==='diamond'?0:-Math.PI/2);
+ if(kind==='round')
+  return `<circle cx="200" cy="200" r="178" fill="${fill}" stroke="${stroke}" stroke-width="9"/>`;
+
+ if(kind==='square')
+  return `<rect x="22" y="22" width="356" height="356" rx="28" fill="${fill}" stroke="${stroke}" stroke-width="9"/>`;
+
+ if(kind==='oval')
+  return `<ellipse cx="200" cy="200" rx="177" ry="153" fill="${fill}" stroke="${stroke}" stroke-width="9"/>`;
+
+ if(kind==='wide')
+  return `<rect x="12" y="55" width="376" height="290" rx="48" fill="${fill}" stroke="${stroke}" stroke-width="9"/>`;
+
+ if(kind==='cushion')
+  return `<rect x="20" y="20" width="360" height="360" rx="92" fill="${fill}" stroke="${stroke}" stroke-width="10"/>`;
+
+ const n={
+  octagon:8,hexagon:6,diamond:4,pentagon:5,
+  heptagon:7,'rounded-diamond':4,shield:6
+ }[kind]||8;
+
+ let pts=polygonPoints(
+  n,200,200,
+  kind==='diamond'?175:kind==='shield'?170:178,
+  kind==='diamond'?175:kind==='shield'?170:178,
+  kind==='diamond'?0:-Math.PI/2
+ );
+
  return `<polygon points="${pts}" fill="${fill}" stroke="${stroke}" stroke-width="10" stroke-linejoin="round"/>`;
 }
+
 function renderClock(){
- const t=themes[designIndex%themes.length],shape=shapes[Math.floor(designIndex/themes.length)%shapes.length];
- let html=`<defs>
- <linearGradient id="case" x1="0" y1="0" x2="1" y2="1"><stop stop-color="${t[0]}"/><stop offset=".48" stop-color="${t[1]}"/><stop offset="1" stop-color="${t[0]}"/></linearGradient>
- <radialGradient id="face" cx="40%" cy="30%"><stop stop-color="#fff"/><stop offset=".72" stop-color="${t[2]}"/><stop offset="1" stop-color="#b8c5c2"/></radialGradient>
- <linearGradient id="metal" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff"/><stop offset=".35" stop-color="${t[0]}"/><stop offset=".7" stop-color="${t[1]}"/><stop offset="1" stop-color="#fff"/></linearGradient>
- <filter id="shadow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="5"/></filter>
+ const t=themes[designIndex%themes.length];
+ const shape=shapes[Math.floor(designIndex/themes.length)%shapes.length];
+
+ let html=`
+ <defs>
+  <linearGradient id="case" x1="0" y1="0" x2="1" y2="1">
+   <stop stop-color="${t[0]}"/>
+   <stop offset=".48" stop-color="${t[1]}"/>
+   <stop offset="1" stop-color="${t[0]}"/>
+  </linearGradient>
+
+  <radialGradient id="face" cx="38%" cy="28%">
+   <stop stop-color="${t[2]}"/>
+   <stop offset=".62" stop-color="${t[2]}"/>
+   <stop offset="1" stop-color="#dce6eb"/>
+  </radialGradient>
+
+  <linearGradient id="metal" x1="0" y1="0" x2="1" y2="1">
+   <stop stop-color="#fff"/>
+   <stop offset=".35" stop-color="${t[0]}"/>
+   <stop offset=".7" stop-color="${t[1]}"/>
+   <stop offset="1" stop-color="#fff"/>
+  </linearGradient>
+
+  <filter id="shadow" x="-30%" y="-30%" width="160%" height="160%">
+   <feGaussianBlur stdDeviation="5"/>
+  </filter>
  </defs>
- <g>${shapeMarkup(shape,'url(#case)',t[1])}</g>
- <g transform="translate(0 0)">${shapeMarkup(shape,'none','#ffffff77')}</g>
- <circle cx="200" cy="200" r="150" fill="url(#face)" stroke="#ffffffaa" stroke-width="4"/>
- <circle cx="200" cy="200" r="140" fill="none" stroke="${t[3]}" stroke-opacity=".25" stroke-width="2"/>`;
- for(let i=0;i<60;i++){
-   let a=i*Math.PI/30-Math.PI/2,major=i%5===0;
-   let r1=major?119:128,r2=major?143:140;
-   let x1=200+Math.cos(a)*r1,y1=200+Math.sin(a)*r1,x2=200+Math.cos(a)*r2,y2=200+Math.sin(a)*r2;
-   html+=`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${t[3]}" stroke-width="${major?4.5:2.2}" stroke-linecap="round" opacity="${major?'.95':'.55'}"/>`;
- }
- const nums=['12','1','2','3','4','5','6','7','8','9','10','11'];
- nums.forEach((n,i)=>{let a=i*Math.PI/6-Math.PI/2,x=200+Math.cos(a)*105,y=200+Math.sin(a)*105+7;html+=`<text x="${x}" y="${y}" text-anchor="middle" font-size="21" font-weight="800" fill="${t[3]}">${n}</text>`});
- html+=`<text x="200" y="180" text-anchor="middle" font-size="10" letter-spacing="3" font-weight="800" fill="${t[3]}">WORLD CLOCK</text>
- <g id="hands">
- <path id="hour" d="M200 210 L200 126" stroke="${t[3]}" stroke-width="8" stroke-linecap="round"/>
- <path id="minute" d="M200 215 L200 83" stroke="${t[3]}" stroke-width="5" stroke-linecap="round"/>
- <path id="second" d="M200 230 L200 70" stroke="${t[4]}" stroke-width="2.5" stroke-linecap="round"/>
- <circle cx="200" cy="200" r="10" fill="url(#metal)" stroke="${t[3]}" stroke-width="2"/>
+
+ <!-- جسم الساعة الخارجي -->
+ <g>
+  ${shapeMarkup(shape,'url(#case)',t[1])}
  </g>
- <path d="M70 95 Q200 10 320 95" fill="none" stroke="#ffffff" stroke-opacity=".22" stroke-width="8" stroke-linecap="round"/>`;
+
+ <!-- إطار معدني ثلاثي الأبعاد -->
+ <circle cx="200" cy="200" r="158"
+  fill="none" stroke="#101820" stroke-width="12"/>
+
+ <circle cx="200" cy="200" r="153"
+  fill="none" stroke="url(#metal)" stroke-width="5"/>
+
+ <circle cx="200" cy="200" r="147"
+  fill="none" stroke="${t[1]}" stroke-width="3"/>
+
+ <!-- وجه الساعة الداخلي بلون مختلف عن الجسم -->
+ <circle cx="200" cy="200" r="143"
+  fill="url(#face)" stroke="${t[3]}" stroke-width="3"/>
+
+ <circle cx="200" cy="200" r="137"
+  fill="none" stroke="${t[3]}" stroke-opacity=".35" stroke-width="1.5"/>
+ `;
+
+ // علامات الدقائق والساعات
+ for(let i=0;i<60;i++){
+  const a=i*Math.PI/30-Math.PI/2;
+  const major=i%5===0;
+  const r1=major?119:128;
+  const r2=major?133:137;
+
+  const x1=200+Math.cos(a)*r1;
+  const y1=200+Math.sin(a)*r1;
+  const x2=200+Math.cos(a)*r2;
+  const y2=200+Math.sin(a)*r2;
+
+  html+=`
+  <line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}"
+   stroke="${t[3]}"
+   stroke-width="${major?4.5:2.2}"
+   stroke-linecap="round"
+   opacity="${major?'.98':'.65'}"/>
+  `;
+ }
+
+ // الأرقام الصحيحة: 12 أعلى، ثم 1 إلى 11 مع اتجاه العقارب
+ const nums=['12','1','2','3','4','5','6','7','8','9','10','11'];
+
+ nums.forEach((n,i)=>{
+  const a=i*Math.PI/6-Math.PI/2;
+  const x=200+Math.cos(a)*105;
+  const y=200+Math.sin(a)*105+7;
+
+  html+=`
+  <text x="${x}" y="${y}"
+   text-anchor="middle"
+   font-size="21"
+   font-weight="900"
+   fill="${t[3]}">${n}</text>
+  `;
+ });
+
+ html+=`
+ <text x="200" y="180"
+  text-anchor="middle"
+  font-size="10"
+  letter-spacing="3"
+  font-weight="800"
+  fill="${t[3]}">WORLD CLOCK</text>
+
+ <!-- عقرب الساعات -->
+ <g id="hands">
+  <path id="hour" d="M200 210 L200 126"
+   stroke="${t[3]}" stroke-width="9" stroke-linecap="round"/>
+
+  <!-- عقرب الدقائق -->
+  <path id="minute" d="M200 215 L200 83"
+   stroke="${t[3]}" stroke-width="5.5" stroke-linecap="round"/>
+
+  <!-- عقرب الثواني -->
+  <path id="second" d="M200 230 L200 70"
+   stroke="${t[4]}" stroke-width="2.8" stroke-linecap="round"/>
+
+  <circle cx="200" cy="200" r="11"
+   fill="url(#metal)" stroke="${t[3]}" stroke-width="2.5"/>
+
+  <circle cx="200" cy="200" r="4" fill="#111820"/>
+ </g>
+
+ <!-- لمعة خفيفة على جسم الساعة -->
+ <path d="M70 95 Q200 10 320 95"
+  fill="none" stroke="#ffffff"
+  stroke-opacity=".16" stroke-width="6"
+  stroke-linecap="round"/>
+ `;
+
  $('clockSvg').innerHTML=html;
- $('design').textContent=`التصميم ${String(designIndex+1).padStart(2,'0')} / ${shapes.length*themes.length} · ${shapeNames[shapes.indexOf(shape)]}`;
+
+ $('design').textContent=
+ `التصميم ${String(designIndex+1).padStart(2,'0')} / ${shapes.length*themes.length} · ${shapeNames[shapes.indexOf(shape)]}`;
 }
+
 function getParts(date,zone){
- const f=new Intl.DateTimeFormat('en-GB',{timeZone:zone,hour:'2-digit',minute:'2-digit',second:'2-digit',hourCycle:'h23',weekday:'long',day:'2-digit',month:'long',year:'numeric'});
- const p={};f.formatToParts(date).forEach(x=>p[x.type]=x.value);return p;
+ const f=new Intl.DateTimeFormat('en-GB',{
+  timeZone:zone,
+  hour:'2-digit',
+  minute:'2-digit',
+  second:'2-digit',
+  hourCycle:'h23',
+  weekday:'long',
+  day:'2-digit',
+  month:'long',
+  year:'numeric'
+ });
+
+ const p={};
+ f.formatToParts(date).forEach(x=>p[x.type]=x.value);
+ return p;
 }
+
 function updateTime(){
- const now=new Date();let p;
- try{p=getParts(now,selectedZone)}catch(e){selectedZone='Africa/Cairo';p=getParts(now,selectedZone)}
- let h=Number(p.hour)%24,m=Number(p.minute),s=Number(p.second);
- let displayH=use24?h:(h%12||12);
- $('digital').textContent=[displayH,m, s].map((v,i)=>String(v).padStart(2,'0')).join(':');
- if(!showSeconds)$('digital').textContent=[displayH,m].map(v=>String(v).padStart(2,'0')).join(':');
+ const now=new Date();
+ let p;
+
+ try{
+  p=getParts(now,selectedZone);
+ }catch(e){
+  selectedZone='Africa/Cairo';
+  p=getParts(now,selectedZone);
+ }
+
+ const h=Number(p.hour)%24;
+ const m=Number(p.minute);
+ const s=Number(p.second);
+
+ const displayH=use24?h:(h%12||12);
+
+ $('digital').textContent=
+  [displayH,m,s].map(v=>String(v).padStart(2,'0')).join(':');
+
+ if(!showSeconds){
+  $('digital').textContent=
+   [displayH,m].map(v=>String(v).padStart(2,'0')).join(':');
+ }
+
  $('city').textContent=prettyZone(selectedZone);
- $('date').textContent=new Intl.DateTimeFormat('ar-EG',{timeZone:selectedZone,weekday:'long',day:'numeric',month:'long',year:'numeric'}).format(now);
- const hourDeg=(h%12)*30+m*.5+s/120,minuteDeg=m*6+s*.1,secondDeg=s*6;
- const hour=$('hour'),minute=$('minute'),second=$('second');
+
+ $('date').textContent=
+  new Intl.DateTimeFormat('ar-EG',{
+   timeZone:selectedZone,
+   weekday:'long',
+   day:'numeric',
+   month:'long',
+   year:'numeric'
+  }).format(now);
+
+ const hourDeg=(h%12)*30+m*.5+s/120;
+ const minuteDeg=m*6+s*.1;
+ const secondDeg=s*6;
+
+ const hour=$('hour');
+ const minute=$('minute');
+ const second=$('second');
+
  if(hour)hour.setAttribute('transform',`rotate(${hourDeg} 200 200)`);
  if(minute)minute.setAttribute('transform',`rotate(${minuteDeg} 200 200)`);
- if(second){second.style.display=showSeconds?'':'none';second.setAttribute('transform',`rotate(${secondDeg} 200 200)`)}
+
+ if(second){
+  second.style.display=showSeconds?'':'none';
+  second.setAttribute('transform',`rotate(${secondDeg} 200 200)`);
+ }
+
  const step=Math.floor(Date.now()/30000);
- if(step!==lastStep){lastStep=step;designIndex=(step% (shapes.length*themes.length));renderClock();}
+
+ if(step!==lastStep){
+  lastStep=step;
+  designIndex=step%(shapes.length*themes.length);
+  renderClock();
+ }
 }
-$('search').addEventListener('change',()=>{readSelected();updateTime()});
-$('search').addEventListener('input',()=>{readSelected();if(zones.includes(selectedZone))updateTime()});
-$('device').addEventListener('click',()=>{selectedZone=Intl.DateTimeFormat().resolvedOptions().timeZone||'Africa/Cairo';fillCities();updateTime()});
-$('next').addEventListener('click',()=>{designIndex=(designIndex+1)%(shapes.length*themes.length);lastStep=Math.floor(Date.now()/30000);renderClock()});
-$('format').addEventListener('click',()=>{use24=!use24;$('format').textContent=use24?'نظام 24 ساعة':'نظام 12 ساعة';updateTime()});
-$('seconds').addEventListener('click',()=>{showSeconds=!showSeconds;$('seconds').textContent='الثواني: '+(showSeconds?'تشغيل':'إيقاف');updateTime()});
-$('fav').addEventListener('click',()=>{if(!favs.includes(selectedZone)){favs.push(selectedZone);$('fav').textContent='★ تم الحفظ'}});
+
+$('search').addEventListener('change',()=>{
+ readSelected();
+ updateTime();
+});
+
+$('search').addEventListener('input',()=>{
+ readSelected();
+ if(zones.includes(selectedZone))updateTime();
+});
+
+$('device').addEventListener('click',()=>{
+ selectedZone=Intl.DateTimeFormat().resolvedOptions().timeZone||'Africa/Cairo';
+ fillCities();
+ updateTime();
+});
+
+$('next').addEventListener('click',()=>{
+ designIndex=(designIndex+1)%(shapes.length*themes.length);
+ lastStep=Math.floor(Date.now()/30000);
+ renderClock();
+});
+
+$('format').addEventListener('click',()=>{
+ use24=!use24;
+ $('format').textContent=use24?'نظام 24 ساعة':'نظام 12 ساعة';
+ updateTime();
+});
+
+$('seconds').addEventListener('click',()=>{
+ showSeconds=!showSeconds;
+ $('seconds').textContent='الثواني: '+(showSeconds?'تشغيل':'إيقاف');
+ updateTime();
+});
+
+$('fav').addEventListener('click',()=>{
+ if(!favs.includes(selectedZone)){
+  favs.push(selectedZone);
+  $('fav').textContent='★ تم الحفظ';
+ }
+});
+
 $('fullscreen').addEventListener('click',()=>{
  const on=!document.body.classList.contains('fullscreen-mode');
+
  document.body.classList.toggle('fullscreen-mode',on);
+
  $('fullscreen').textContent=on?'إظهار القوائم':'ملء الشاشة ⛶';
+
  if(window.AndroidClock)window.AndroidClock.fullscreen(on);
 });
-fillCities();renderClock();updateTime();setInterval(updateTime,250);
+
+fillCities();
+renderClock();
+updateTime();
+
+setInterval(updateTime,250);
 </script>
 </body>
-</html>
+  </html>
+  
