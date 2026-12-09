@@ -15,7 +15,7 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      - name: Checkout
+      - name: Checkout Repository
         uses: actions/checkout@v4
 
       - name: Set up Java
@@ -34,64 +34,84 @@ jobs:
         with:
           gradle-version: '8.9'
 
-      - name: Find and Extract Android Project
+      - name: Extract Original Android Project
+        shell: bash
         run: |
           set -e
 
-          ARCHIVE="WORLD-CLOCK-3D-PRO-V6.3-ENHANCED(2).zip"
+          ARCHIVE=$(find . -maxdepth 1 -type f \
+            -name 'WORLD-CLOCK-3D-PRO-V6.3-ENHANCED*.zip' \
+            -print -quit)
 
-          if [ ! -f "$ARCHIVE" ]; then
-            ARCHIVE=$(find . -maxdepth 1 -type f \
-              -name 'WORLD-CLOCK-3D-PRO-V6.3-ENHANCED*.zip' \
-              -print -quit)
-          fi
-
-          if [ -z "$ARCHIVE" ] || [ ! -f "$ARCHIVE" ]; then
-            echo "ERROR: Android ZIP archive not found."
+          if [ -z "$ARCHIVE" ]; then
+            echo "ERROR: Original ZIP archive not found."
             exit 1
           fi
 
-          echo "Using archive: $ARCHIVE"
+          echo "Extracting: $ARCHIVE"
           unzip -o "$ARCHIVE" -d .
 
           PROJECT_DIR="WorldClock3DPro"
 
-          test -d "$PROJECT_DIR"
-
-          echo "Android project extracted."
-
-      - name: Install Corrected Clock Design
-        run: |
-          set -e
-
-          PROJECT_DIR="WorldClock3DPro"
-          SOURCE="index.html"
-          TARGET="$PROJECT_DIR/app/src/main/assets/index.html"
-
-          if [ ! -f "$SOURCE" ]; then
-            echo "ERROR: Corrected root index.html not found."
+          if [ ! -d "$PROJECT_DIR" ]; then
+            echo "ERROR: WorldClock3DPro folder not found."
             exit 1
           fi
 
-          mkdir -p "$(dirname "$TARGET")"
+          echo "Original Android project extracted."
 
-          cp "$SOURCE" "$TARGET"
-
-          echo "Corrected HTML installed in Android assets."
-
-          grep -q "const nums=\['12','1','2','3','4','5','6','7','8','9','10','11'\]" "$TARGET"
-
-          grep -q 'radialGradient id="face"' "$TARGET"
-
-          echo "Clock number order and face color code verified."
-
-      - name: Fix MainActivity Java Access
+      - name: Install Three.js Library
+        shell: bash
         run: |
           set -e
 
-          PROJECT_DIR="WorldClock3DPro"
+          ASSETS="WorldClock3DPro/app/src/main/assets"
 
-          FILE=$(find "$PROJECT_DIR" -name MainActivity.java -print -quit)
+          mkdir -p "$ASSETS"
+
+          if [ ! -s "$ASSETS/three.min.js" ]; then
+            echo "Downloading Three.js r158..."
+
+            curl -fL \
+              "https://cdnjs.cloudflare.com/ajax/libs/three.js/0.158.0/three.min.js" \
+              -o "$ASSETS/three.min.js"
+          else
+            echo "Three.js already exists."
+          fi
+
+          test -s "$ASSETS/three.min.js"
+
+          grep -q "THREE" "$ASSETS/three.min.js"
+
+          echo "Three.js library verified."
+
+      - name: Verify Original Clock Features
+        shell: bash
+        run: |
+          set -e
+
+          HTML="WorldClock3DPro/app/src/main/assets/index.html"
+
+          test -s "$HTML"
+          test -s "WorldClock3DPro/app/src/main/assets/three.min.js"
+
+          echo "Checking original clock features..."
+
+          grep -qi "shapeDefs" "$HTML"
+          grep -qi "palettes" "$HTML"
+          grep -qi "30000" "$HTML"
+          grep -qi "pointerdown" "$HTML"
+          grep -qi "pointermove" "$HTML"
+          grep -qi "three.min.js" "$HTML"
+
+          echo "Original clock features verified."
+
+      - name: Fix MainActivity Java Access
+        shell: bash
+        run: |
+          set -e
+
+          FILE=$(find WorldClock3DPro -name MainActivity.java -print -quit)
 
           if [ -z "$FILE" ]; then
             echo "ERROR: MainActivity.java not found."
@@ -116,58 +136,56 @@ jobs:
 
           if count:
               path.write_text(updated, encoding="utf-8")
-              print(f"Fixed {count} declaration(s).")
+              print("MainActivity access corrected.")
           elif re.search(
               r'\bpublic\s+void\s+setImmersive\s*\(\s*boolean\s+enabled\s*\)',
               content
           ):
-              print("setImmersive is already public.")
+              print("MainActivity access already correct.")
           else:
-              print("WARNING: setImmersive declaration not found.")
+              print("No setImmersive declaration found; continuing.")
           PY
 
-          grep -n "setImmersive" "$FILE" || true
-
       - name: Verify Android Project
+        shell: bash
         run: |
           set -e
 
           PROJECT_DIR="WorldClock3DPro"
 
-          test -d "$PROJECT_DIR"
+          test -f "$PROJECT_DIR/settings.gradle" || \
+          test -f "$PROJECT_DIR/settings.gradle.kts"
 
-          if [ ! -f "$PROJECT_DIR/settings.gradle" ] && \
-             [ ! -f "$PROJECT_DIR/settings.gradle.kts" ]; then
-            echo "ERROR: Gradle settings file not found."
-            exit 1
-          fi
+          test -f "$PROJECT_DIR/app/build.gradle" || \
+          test -f "$PROJECT_DIR/app/build.gradle.kts"
 
-          if [ ! -f "$PROJECT_DIR/app/build.gradle" ] && \
-             [ ! -f "$PROJECT_DIR/app/build.gradle.kts" ]; then
-            echo "ERROR: App Gradle file not found."
-            exit 1
-          fi
+          test -s "$PROJECT_DIR/app/src/main/assets/index.html"
+          test -s "$PROJECT_DIR/app/src/main/assets/three.min.js"
 
-          test -f "$PROJECT_DIR/app/src/main/assets/index.html"
-
-          echo "Android project verified."
+          echo "Android project verification successful."
 
       - name: Build Debug APK
+        shell: bash
         run: |
           set -e
-          gradle -p WorldClock3DPro --no-daemon assembleDebug
+
+          gradle -p WorldClock3DPro \
+            --no-daemon \
+            assembleDebug
 
       - name: Verify APK
+        shell: bash
         run: |
           set -e
 
           APK="WorldClock3DPro/app/build/outputs/apk/debug/app-debug.apk"
 
-          if [ ! -f "$APK" ]; then
+          if [ ! -s "$APK" ]; then
             echo "ERROR: APK was not generated."
             exit 1
           fi
 
+          echo "APK generated successfully:"
           ls -lh "$APK"
 
       - name: Upload APK
