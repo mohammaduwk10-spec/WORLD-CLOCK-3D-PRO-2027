@@ -1,10 +1,10 @@
+
 name: Build WORLD CLOCK 3D PRO 2027
 
 on:
   push:
     branches:
       - main
-
   workflow_dispatch:
 
 permissions:
@@ -35,14 +35,21 @@ jobs:
           gradle-version: '8.9'
 
       - name: Extract Android project
-        run: unzip -o WorldClock3DPro-Source-Updated.zip -d .
+        run: |
+          ARCHIVE="WORLD-CLOCK-3D-PRO-V6.3-ENHANCED.zip"
+          test -f "$ARCHIVE" || {
+            echo "Archive not found: $ARCHIVE"
+            exit 1
+          }
+          unzip -o "$ARCHIVE" -d .
 
       - name: Verify project files
         run: |
-          ls -la
-          ls -la WorldClock3DPro
-          test -f WorldClock3DPro/settings.gradle || test -f WorldClock3DPro/settings.gradle.kts
-          test -f WorldClock3DPro/app/build.gradle || test -f WorldClock3DPro/app/build.gradle.kts
+          PROJECT_DIR="WorldClock3DPro"
+          test -d "$PROJECT_DIR"
+          test -f "$PROJECT_DIR/settings.gradle" || test -f "$PROJECT_DIR/settings.gradle.kts"
+          test -f "$PROJECT_DIR/app/build.gradle" || test -f "$PROJECT_DIR/app/build.gradle.kts"
+          echo "Android project structure verified."
 
       - name: Build APK
         run: gradle -p WorldClock3DPro --no-daemon assembleDebug
@@ -53,3 +60,4 @@ jobs:
           name: WORLD-CLOCK-3D-PRO-2027-APK
           path: WorldClock3DPro/app/build/outputs/apk/debug/app-debug.apk
           if-no-files-found: error
+          
