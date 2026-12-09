@@ -1,9 +1,10 @@
-
 name: Build WORLD CLOCK 3D PRO 2027
 
 on:
   push:
-    branches: [ "main" ]
+    branches:
+      - main
+
   workflow_dispatch:
 
 permissions:
@@ -34,7 +35,14 @@ jobs:
           gradle-version: '8.9'
 
       - name: Extract Android project
-        run: unzip -o WorldClock3DPro-Source.zip -d .
+        run: unzip -o WorldClock3DPro-Source-Updated.zip -d .
+
+      - name: Verify project files
+        run: |
+          ls -la
+          ls -la WorldClock3DPro
+          test -f WorldClock3DPro/settings.gradle || test -f WorldClock3DPro/settings.gradle.kts
+          test -f WorldClock3DPro/app/build.gradle || test -f WorldClock3DPro/app/build.gradle.kts
 
       - name: Build APK
         run: gradle -p WorldClock3DPro --no-daemon assembleDebug
@@ -45,4 +53,3 @@ jobs:
           name: WORLD-CLOCK-3D-PRO-2027-APK
           path: WorldClock3DPro/app/build/outputs/apk/debug/app-debug.apk
           if-no-files-found: error
-          
